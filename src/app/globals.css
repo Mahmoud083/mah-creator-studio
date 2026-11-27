@@ -128,3 +128,52 @@
     @apply font-sans;
   }
 }
+/* ---- Mah Creator Studio design tokens ---- */
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.985 0.002 285);
+  --foreground: oklch(0.2 0.01 285);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.01 285);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.01 285);
+  --primary: oklch(0.5 0.19 293);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.955 0.006 285);
+  --secondary-foreground: oklch(0.25 0.01 285);
+  --muted: oklch(0.955 0.006 285);
+  --muted-foreground: oklch(0.5 0.01 285);
+  --accent: oklch(0.945 0.012 293);
+  --accent-foreground: oklch(0.25 0.01 285);
+  --destructive: oklch(0.55 0.22 27);
+  --border: oklch(0.91 0.005 285);
+  --input: oklch(0.91 0.005 285);
+  --ring: oklch(0.5 0.19 293);
+}
+
+.dark {
+  --background: oklch(0.135 0.004 285);
+  --foreground: oklch(0.96 0.003 285);
+  --card: oklch(0.18 0.005 285);
+  --card-foreground: oklch(0.96 0.003 285);
+  --popover: oklch(0.18 0.005 285);
+  --popover-foreground: oklch(0.96 0.003 285);
+  --primary: oklch(0.65 0.16 293);
+  --primary-foreground: oklch(0.14 0.01 285);
+  --secondary: oklch(0.23 0.006 285);
+  --secondary-foreground: oklch(0.96 0.003 285);
+  --muted: oklch(0.23 0.006 285);
+  --muted-foreground: oklch(0.68 0.01 285);
+  --accent: oklch(0.26 0.03 293);
+  --accent-foreground: oklch(0.96 0.003 285);
+  --destructive: oklch(0.65 0.2 25);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.65 0.16 293);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-source-serif);
+}
