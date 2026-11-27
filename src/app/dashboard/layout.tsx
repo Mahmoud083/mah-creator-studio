@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { requireUser } from "@/lib/auth/require-user";
 import { MobileNav } from "@/components/dashboard/mobile-nav";
 import { Sidebar } from "@/components/dashboard/sidebar";
+export const instant = false;
 
 async function DashboardShell({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
