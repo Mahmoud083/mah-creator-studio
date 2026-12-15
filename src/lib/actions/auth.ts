@@ -16,7 +16,7 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) {
-    console.error("LOGIN DEBUG:", error.message);
+    
     return { error: "Invalid email or password." };
 }
 
