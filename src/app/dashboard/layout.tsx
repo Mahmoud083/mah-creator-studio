@@ -1,11 +1,11 @@
 import { Suspense } from "react";
-import { requireUser } from "@/lib/auth/require-user";
+import { requireOwner } from "@/lib/auth/require-owner";
 import { MobileNav } from "@/components/dashboard/mobile-nav";
 import { Sidebar } from "@/components/dashboard/sidebar";
 export const instant = false;
 
 async function DashboardShell({ children }: { children: React.ReactNode }) {
-  const user = await requireUser();
+  const { user } = await requireOwner();
   const email = user.email ?? "";
 
   return (
