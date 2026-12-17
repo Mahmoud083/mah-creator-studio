@@ -3,6 +3,18 @@
 Progress is recorded phase by phase. Each phase is also tagged in Git (`v0.1.0`, `v0.2.0`, ...),
 so you can browse the code exactly as it was at the end of that phase.
 
+## Phase 3a - Public website: home, about, brands, contact (v0.7.0)
+- Public site with its own layout: sticky header, responsive menu, footer, dark and light themes.
+- **Home** with an editable headline and introduction, brand cards, and public social links.
+- **About** with Markdown text edited from the dashboard. Markdown is rendered as safe React
+  elements, never raw HTML, and images are not shown.
+- **Brands** list and a page per brand with cover, logo, accent colour, description and social links.
+- **Contact** shows only what has been filled in. Nothing personal is shown by default.
+- New dashboard page **Site** for editing the home, about and contact text.
+- Public pages read data as an anonymous visitor, so previewing while signed in shows what everyone sees.
+  Inactive brands and non-public social links never appear.
+- Custom 404 page. Portfolio and Reflections follow in Phases 3b and 3c.
+
 ## Phase 2b-3 - Goals and dashboard overview (v0.6.0)
 - **Goals:** repeating targets such as "five Shorts per week", optionally limited to a brand, platform
   or content type, with weekly, two-weekly, four-weekly or custom periods.

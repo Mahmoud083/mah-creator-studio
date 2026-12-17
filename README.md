@@ -18,7 +18,8 @@ four creator brands, and (coming) a **public website** that showcases the work.
 | Content calendar (month and week, internal planning) | Done |
 | Goals and dashboard overview | Done |
 | Media library, analytics, journal | Planned |
-| Public website (home, brands, portfolio, reflections, contact) | Planned |
+| Public website: home, about, brands, contact | Done |
+| Public website: portfolio, reflections | Planned |
 | Automated tests, deployment | Planned |
 
 Two things it deliberately does **not** do: it never posts to social platforms (scheduling is
@@ -98,7 +99,7 @@ pnpm build   # production build (run this before every commit)
 
 ```
 src/
-  app/                 routes: /login, /dashboard/* (overview, pipeline, scripts, calendar, goals, brands)
+  app/                 routes: public site, /login, /dashboard/* (overview, pipeline, scripts, calendar, goals, brands)
   components/          UI, grouped by feature (dashboard/pipeline, dashboard/scripts, ...)
   lib/
     actions/           Server Actions (all writes), each guarded by requireOwner()
