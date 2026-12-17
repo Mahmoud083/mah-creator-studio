@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
-import type { Brand, Platform } from "@/components/dashboard/pipeline/types";
+import type { Platform } from "@/components/dashboard/pipeline/types";
+import type { BrandOption } from "@/components/dashboard/scripts/ai-prompt-helper";
 import { ScriptForm } from "@/components/dashboard/scripts/script-form";
 import type { ItemOption } from "@/components/dashboard/scripts/types";
 import { createClient } from "@/lib/supabase/server";
@@ -14,7 +15,7 @@ export default async function NewScriptPage() {
   const supabase = await createClient();
 
   const [brandsRes, platformsRes, itemsRes] = await Promise.all([
-    supabase.from("brands").select("id, name, accent_color").order("sort_order"),
+    supabase.from("brands").select("id, name, accent_color, description").order("sort_order"),
     supabase.from("platforms").select("id, label").eq("is_enabled", true).order("sort_order"),
     supabase
       .from("content_items")
@@ -41,7 +42,7 @@ export default async function NewScriptPage() {
         <ScriptForm
           script={null}
           revisions={[]}
-          brands={(brandsRes.data ?? []) as Brand[]}
+          brands={(brandsRes.data ?? []) as BrandOption[]}
           platforms={(platformsRes.data ?? []) as Platform[]}
           items={(itemsRes.data ?? []) as ItemOption[]}
           copy={{}}

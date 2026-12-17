@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import type { Brand, Platform } from "@/components/dashboard/pipeline/types";
+import type { Platform } from "@/components/dashboard/pipeline/types";
+import type { BrandOption } from "@/components/dashboard/scripts/ai-prompt-helper";
 import { ScriptForm } from "@/components/dashboard/scripts/script-form";
 import type {
   CopyMap,
@@ -34,7 +35,7 @@ export default async function EditScriptPage({ params }: { params: Promise<{ id:
       .eq("script_id", id)
       .order("revision_number", { ascending: false }),
     supabase.from("script_platform_copy").select("platform_id, title, description").eq("script_id", id),
-    supabase.from("brands").select("id, name, accent_color").order("sort_order"),
+    supabase.from("brands").select("id, name, accent_color, description").order("sort_order"),
     supabase.from("platforms").select("id, label").eq("is_enabled", true).order("sort_order"),
     supabase
       .from("content_items")
@@ -74,7 +75,7 @@ export default async function EditScriptPage({ params }: { params: Promise<{ id:
         <ScriptForm
           script={script}
           revisions={(revisionsRes.data ?? []) as Revision[]}
-          brands={(brandsRes.data ?? []) as Brand[]}
+          brands={(brandsRes.data ?? []) as BrandOption[]}
           platforms={(platformsRes.data ?? []) as Platform[]}
           items={(itemsRes.data ?? []) as ItemOption[]}
           copy={copy}

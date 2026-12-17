@@ -17,7 +17,7 @@ export const navItems: NavItem[] = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard, ready: true },
   { href: "/dashboard/pipeline", label: "Pipeline", icon: Columns3, ready: true },
   { href: "/dashboard/scripts", label: "Scripts", icon: FileText, ready: true },
-  { href: "/dashboard/calendar", label: "Calendar", icon: CalendarDays, ready: false },
+  { href: "/dashboard/calendar", label: "Calendar", icon: CalendarDays, ready: true },
   { href: "/dashboard/brands", label: "Brands", icon: Palette, ready: true },
   { href: "/dashboard/media", label: "Media", icon: ImageIcon, ready: false },
   { href: "/dashboard/analytics", label: "Analytics", icon: BarChart3, ready: false },

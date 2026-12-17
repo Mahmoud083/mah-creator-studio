@@ -5,10 +5,12 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import type { Brand, Platform } from "@/components/dashboard/pipeline/types";
+import type { Platform } from "@/components/dashboard/pipeline/types";
+import type { ImportedContent } from "@/lib/ai-response";
 import { duplicateScript, saveScript, setScriptArchived } from "@/lib/actions/scripts";
 import { VIDEO_TYPES } from "@/lib/constants/content";
 import { SCRIPT_STATUSES } from "@/lib/constants/scripts";
+import { AiPromptHelper, type BrandOption } from "./ai-prompt-helper";
 import type { CopyMap, ItemOption, Revision, ScriptFull } from "./types";
 
 const fieldClass =
@@ -57,19 +59,23 @@ export function ScriptForm({
 }: {
   script: ScriptFull | null;
   revisions: Revision[];
-  brands: Brand[];
+  brands: BrandOption[];
   platforms: Platform[];
   items: ItemOption[];
   copy: CopyMap;
 }) {
   const router = useRouter();
   const latest = revisions[0] ?? null;
-  const [restored, setRestored] = useState<Revision | null>(null);
+  const [override, setOverride] = useState<{
+    key: string;
+    content: ImportedContent;
+    label: string;
+  } | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
-  const base = restored ?? latest;
+  const base: ImportedContent | null = override?.content ?? latest;
   const minutes =
     script?.estimated_duration_sec != null ? Math.floor(script.estimated_duration_sec / 60) : "";
   const seconds = script?.estimated_duration_sec != null ? script.estimated_duration_sec % 60 : "";
@@ -261,13 +267,26 @@ export function ScriptForm({
 
       <section className="space-y-4">
         <h2 className="text-base font-semibold">Script</h2>
-        {restored && (
+        <AiPromptHelper
+          brands={brands}
+          onImport={(content, matched) => {
+            setOverride({
+              key: `import-${Date.now()}`,
+              content,
+              label:
+                matched > 0
+                  ? `Filled ${matched} section${matched === 1 ? "" : "s"} from the pasted reply. Review it, then save.`
+                  : "Put the pasted reply into Full script. Review it, then save.",
+            });
+            setNotice(null);
+          }}
+        />
+        {override && (
           <p role="status" className="text-sm text-muted-foreground">
-            Loaded revision {restored.revision_number} into the editor. Save to keep it as a new
-            revision.
+            {override.label}
           </p>
         )}
-        <div key={restored?.id ?? "current"} className="space-y-4">
+        <div key={override?.key ?? "current"} className="space-y-4">
           <TextArea id="hook" label="Hook" defaultValue={base?.hook} rows={2} maxLength={2000} />
           <TextArea
             id="body"
@@ -381,7 +400,11 @@ export function ScriptForm({
                   variant="ghost"
                   size="sm"
                   onClick={() => {
-                    setRestored(r);
+                    setOverride({
+                      key: r.id,
+                      content: r,
+                      label: `Loaded revision ${r.revision_number} into the editor. Save to keep it as a new revision.`,
+                    });
                     setNotice(null);
                   }}
                 >
