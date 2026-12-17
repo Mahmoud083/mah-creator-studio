@@ -3,6 +3,17 @@
 Progress is recorded phase by phase. Each phase is also tagged in Git (`v0.1.0`, `v0.2.0`, ...),
 so you can browse the code exactly as it was at the end of that phase.
 
+## Phase 2b-3 - Goals and dashboard overview (v0.6.0)
+- **Goals:** repeating targets such as "five Shorts per week", optionally limited to a brand, platform
+  or content type, with weekly, two-weekly, four-weekly or custom periods.
+- Progress is counted from calendar entries marked Published (distinct videos per period), so there
+  is nothing extra to keep up to date. Each period starts fresh. No streaks, no failure states.
+- **Dashboard overview** with real numbers: published this week, planned this week, draft scripts,
+  items in production, goal progress, upcoming scheduled content, recently updated work, quick
+  actions, and a brand filter.
+- Dates on the overview and goals follow the browser's local date, with the week start from the profile.
+- New `goals` table, owner-only. Pull request template added under `.github`.
+
 ## Phase 2b-2 - AI prompt helper and calendar (v0.5.0)
 - **Prompt helper** inside every script: builds a ready-to-paste prompt from the brand, video type,
   language and tone, and parses a pasted AI reply (HOOK, SCRIPT, CLOSING, CTA, ...) back into the

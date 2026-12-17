@@ -16,7 +16,7 @@ four creator brands, and (coming) a **public website** that showcases the work.
 | Script library (revisions, platform copy, search, duplicate, archive) | Done |
 | AI prompt helper (builds a prompt, parses a pasted reply) | Done |
 | Content calendar (month and week, internal planning) | Done |
-| Goals and dashboard overview | In progress |
+| Goals and dashboard overview | Done |
 | Media library, analytics, journal | Planned |
 | Public website (home, brands, portfolio, reflections, contact) | Planned |
 | Automated tests, deployment | Planned |
@@ -71,6 +71,7 @@ More detail in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
    20261216000200_content_items.sql
    20261216000300_scripts.sql
    20261216000400_publishing_schedules.sql
+   20261216000500_goals.sql
    ```
 5. **Create your login.** In *Authentication -> Users*, add a user (tick **Auto Confirm User**).
    Then promote it to owner, once:
@@ -97,7 +98,7 @@ pnpm build   # production build (run this before every commit)
 
 ```
 src/
-  app/                 routes: /login, /dashboard/* (pipeline, scripts, calendar, brands)
+  app/                 routes: /login, /dashboard/* (overview, pipeline, scripts, calendar, goals, brands)
   components/          UI, grouped by feature (dashboard/pipeline, dashboard/scripts, ...)
   lib/
     actions/           Server Actions (all writes), each guarded by requireOwner()

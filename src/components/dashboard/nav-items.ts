@@ -22,5 +22,5 @@ export const navItems: NavItem[] = [
   { href: "/dashboard/media", label: "Media", icon: ImageIcon, ready: false },
   { href: "/dashboard/analytics", label: "Analytics", icon: BarChart3, ready: false },
   { href: "/dashboard/journal", label: "Journal", icon: BookOpen, ready: false },
-  { href: "/dashboard/goals", label: "Goals", icon: Target, ready: false },
+  { href: "/dashboard/goals", label: "Goals", icon: Target, ready: true },
 ];
