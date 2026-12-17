@@ -1,36 +1,114 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mah Creator Studio
 
-## Getting Started
+A personal creator platform: a **private dashboard** for planning and managing content across
+four creator brands, and (coming) a **public website** that showcases the work.
 
-First, run the development server:
+> **Status:** in active development, built phase by phase. See the [roadmap](docs/ROADMAP.md)
+> and the [changelog](CHANGELOG.md).
+
+## What it does today
+
+| Area | Status |
+| --- | --- |
+| Authentication, owner-only dashboard | Done |
+| Brand management (details, logo, cover, social links) | Done |
+| Content pipeline (7-stage Kanban, drag and drop) | Done |
+| Script library (revisions, platform copy, search, duplicate, archive) | Done |
+| AI prompt helper (builds a prompt, parses a pasted reply) | Done |
+| Content calendar (month and week, internal planning) | Done |
+| Goals and dashboard overview | In progress |
+| Media library, analytics, journal | Planned |
+| Public website (home, brands, portfolio, reflections, contact) | Planned |
+| Automated tests, deployment | Planned |
+
+Two things it deliberately does **not** do: it never posts to social platforms (scheduling is
+internal planning), and it never calls an AI service (the prompt helper only prepares text for
+you to paste into your own tool). Analytics will be manual entry and clearly labelled as such.
+
+## Tech stack
+
+Next.js (App Router) · TypeScript · Tailwind CSS · shadcn/ui · Supabase (PostgreSQL, Auth,
+Storage) · dnd-kit · Zod · pnpm
+
+## Security model
+
+- **Three layers.** The proxy redirects signed-out visitors (convenience only). Every dashboard
+  page and every Server Action re-checks the session and the `owner` role on the server.
+  PostgreSQL row-level security is the final enforcement, so a bug in app code cannot expose data.
+- **No public signups.** The only account is created by hand, then promoted to owner once with SQL.
+  Roles cannot be changed through the API.
+- **Private by default.** Scripts, pipeline items, schedules and other working data have no
+  public access at all. Public and private media live in separate storage buckets with size and
+  type limits.
+- **No secret keys in the app.** It uses only the publishable key and the signed-in user's session.
+- **Validated input.** Forms are validated with Zod on the server, and the database repeats the
+  important limits as constraints.
+
+More detail in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Getting started
+
+**Prerequisites:** Node.js (LTS), pnpm, Git, and a free [Supabase](https://supabase.com) account.
+
+1. **Clone and install**
+   ```bash
+   git clone https://github.com/Mahmoud083/mah-creator-studio.git
+   cd mah-creator-studio
+   pnpm install
+   ```
+2. **Create a Supabase project**, then in *Authentication -> Sign In / Providers* turn **off**
+   "Allow new users to sign up".
+3. **Environment variables**
+   ```bash
+   cp .env.example .env.local
+   ```
+   Fill in your project URL and **publishable** key. Never use the secret key.
+4. **Create the database.** In the Supabase *SQL Editor*, run the files in
+   [`supabase/migrations`](supabase/migrations) **in filename order**, one at a time:
+   ```
+   20261216000000_phase1b_foundation.sql
+   20261216000100_social_unique.sql
+   20261216000200_content_items.sql
+   20261216000300_scripts.sql
+   20261216000400_publishing_schedules.sql
+   ```
+5. **Create your login.** In *Authentication -> Users*, add a user (tick **Auto Confirm User**).
+   Then promote it to owner, once:
+   ```sql
+   update public.profiles
+   set role = 'owner'
+   where id = (select id from auth.users where email = 'you@example.com');
+   ```
+6. **Run it**
+   ```bash
+   pnpm dev
+   ```
+   Open <http://localhost:3000> and sign in at `/login`.
+
+### Useful commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm dev     # development server
+pnpm lint    # ESLint
+pnpm build   # production build (run this before every commit)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+  app/                 routes: /login, /dashboard/* (pipeline, scripts, calendar, brands)
+  components/          UI, grouped by feature (dashboard/pipeline, dashboard/scripts, ...)
+  lib/
+    actions/           Server Actions (all writes), each guarded by requireOwner()
+    auth/              requireOwner() - the server-side security check
+    constants/         shared stage, status and type lists
+    supabase/          server, browser and proxy clients
+    validators/        Zod schemas
+supabase/migrations/   versioned SQL for the database
+docs/                  architecture notes and roadmap
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## License
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+No license has been chosen yet. All rights reserved for now.
