@@ -78,3 +78,63 @@ export async function getSiteSettings(db: SupabaseClient) {
     .in("key", ["hero", "about", "contact"]);
   return parseSiteSettings((data ?? []) as { key: string; value: unknown }[]);
 }
+
+export type PublicProject = {
+  id: string;
+  brand_id: string;
+  slug: string;
+  title: string;
+  kind: string;
+  tags: string[];
+  is_featured: boolean;
+  published_at: string | null;
+  cover_path: string | null;
+};
+
+export type ProjectDetail = PublicProject & {
+  description: string | null;
+  video_url: string | null;
+  images: { id: string; path: string; alt_text: string | null }[];
+};
+
+const PROJECT_FIELDS = "id, brand_id, slug, title, kind, tags, is_featured, published_at, cover_path";
+
+/** Published projects of active brands. Row-level security enforces this too. */
+export async function getProjects(
+  db: SupabaseClient,
+  opts: { brandId?: string; featuredOnly?: boolean; featuredFirst?: boolean; limit?: number } = {},
+) {
+  let query = db.from("projects").select(PROJECT_FIELDS).eq("status", "published");
+  if (opts.brandId) query = query.eq("brand_id", opts.brandId);
+  if (opts.featuredOnly) query = query.eq("is_featured", true);
+  if (opts.featuredFirst) query = query.order("is_featured", { ascending: false });
+  query = query.order("published_at", { ascending: false, nullsFirst: false });
+  if (opts.limit) query = query.limit(opts.limit);
+
+  const { data, error } = await query;
+  return { projects: (data ?? []) as PublicProject[], failed: Boolean(error) };
+}
+
+export async function getProjectBySlug(db: SupabaseClient, slug: string) {
+  const { data, error } = await db
+    .from("projects")
+    .select(`${PROJECT_FIELDS}, description, video_url`)
+    .eq("slug", slug)
+    .eq("status", "published")
+    .maybeSingle();
+  if (error || !data) return { project: null as ProjectDetail | null, failed: Boolean(error) };
+
+  const { data: images } = await db
+    .from("project_images")
+    .select("id, path, alt_text")
+    .eq("project_id", (data as { id: string }).id)
+    .order("position");
+
+  return {
+    project: {
+      ...(data as Omit<ProjectDetail, "images">),
+      images: (images ?? []) as ProjectDetail["images"],
+    },
+    failed: false,
+  };
+}

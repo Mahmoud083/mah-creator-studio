@@ -3,8 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { MediaImage } from "@/components/public/media-image";
+import { ProjectGrid } from "@/components/public/project-grid";
 import { SocialLinks } from "@/components/public/social-links";
-import { getBrandBySlug, getSocialLinks } from "@/lib/queries/public";
+import { getBrandBySlug, getProjects, getSocialLinks } from "@/lib/queries/public";
 import { publicMediaUrl } from "@/lib/supabase/public-url";
 import { createPublicClient } from "@/lib/supabase/public";
 
@@ -19,6 +20,7 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
   const db = createPublicClient();
   const [{ brand }, socialRes] = await Promise.all([getBrandBySlug(db, slug), getSocialLinks(db)]);
   if (!brand) notFound();
+  const { projects } = await getProjects(db, { brandId: brand.id, featuredFirst: true });
 
   const links = socialRes.links.filter((l) => l.brand_id === brand.id);
   const cover = publicMediaUrl(brand.cover_path);
@@ -59,6 +61,15 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
           </div>
         </div>
       </div>
+
+      {projects.length > 0 && (
+        <section aria-labelledby="work-heading" className="space-y-4">
+          <h2 id="work-heading" className="text-lg font-semibold">
+            Work
+          </h2>
+          <ProjectGrid projects={projects} brands={[brand]} />
+        </section>
+      )}
 
       {links.length > 0 && (
         <section aria-labelledby="follow-heading" className="space-y-3">

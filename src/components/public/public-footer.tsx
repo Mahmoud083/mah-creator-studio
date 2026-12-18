@@ -12,6 +12,9 @@ export function PublicFooter() {
           <Link href="/brands" className="hover:text-foreground">
             Brands
           </Link>
+          <Link href="/portfolio" className="hover:text-foreground">
+            Portfolio
+          </Link>
           <Link href="/contact" className="hover:text-foreground">
             Contact
           </Link>

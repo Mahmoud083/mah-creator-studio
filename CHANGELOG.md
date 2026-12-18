@@ -3,6 +3,21 @@
 Progress is recorded phase by phase. Each phase is also tagged in Git (`v0.1.0`, `v0.2.0`, ...),
 so you can browse the code exactly as it was at the end of that phase.
 
+## Phase 3b - Portfolio (v0.8.0)
+- **Projects manager** in the dashboard: create, edit, publish or keep as draft, feature, and delete
+  (with confirmation). Each project has a brand, type (artwork, 3D render, video, other), tags,
+  Markdown description, an optional video link, a cover image and a gallery.
+- **Gallery** uploads go straight to storage with size and type checks, each image has a description
+  for screen readers, can be reordered, and is removed from storage when deleted.
+- **Video embeds** accept YouTube and Vimeo links only. Anything else is rejected and never embedded.
+  YouTube plays through the privacy-enhanced domain and only loads on the project page.
+- **Public Portfolio** page with search, brand, type and tag filters, and a page per project.
+- **Home and brand pages** now show featured and recent work.
+- New tables `projects` and `project_images`. Visitors can only read published projects of active
+  brands, enforced by row-level security as well as in the queries.
+- Draft projects stay hidden from the site, but their images live in the public bucket, so anyone
+  holding an exact image link can open it.
+
 ## Phase 3a - Public website: home, about, brands, contact (v0.7.0)
 - Public site with its own layout: sticky header, responsive menu, footer, dark and light themes.
 - **Home** with an editable headline and introduction, brand cards, and public social links.

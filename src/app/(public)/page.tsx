@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { BrandCard } from "@/components/public/brand-card";
+import { ProjectGrid } from "@/components/public/project-grid";
 import { SocialLinks } from "@/components/public/social-links";
 import { buttonVariants } from "@/components/ui/button";
-import { getBrands, getSiteSettings, getSocialLinks } from "@/lib/queries/public";
+import { getBrands, getProjects, getSiteSettings, getSocialLinks } from "@/lib/queries/public";
 import { createPublicClient } from "@/lib/supabase/public";
 import { cn } from "@/lib/utils";
 
@@ -17,13 +18,18 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   await connection();
   const db = createPublicClient();
-  const [{ hero }, brandsRes, socialRes] = await Promise.all([
+  const [{ hero }, brandsRes, socialRes, featuredRes, recentRes] = await Promise.all([
     getSiteSettings(db),
     getBrands(db),
     getSocialLinks(db),
+    getProjects(db, { featuredOnly: true, limit: 3 }),
+    getProjects(db, { limit: 6 }),
   ]);
 
   const brands = brandsRes.brands;
+  const featured = featuredRes.projects;
+  const featuredIds = new Set(featured.map((p) => p.id));
+  const recent = recentRes.projects.filter((p) => !featuredIds.has(p.id));
   const withLinks = brands
     .map((b) => ({ brand: b, links: socialRes.links.filter((l) => l.brand_id === b.id) }))
     .filter((x) => x.links.length > 0);
@@ -68,6 +74,29 @@ export default async function HomePage() {
           </div>
         )}
       </section>
+
+      {featured.length > 0 && (
+        <section aria-labelledby="featured-heading" className="space-y-6">
+          <div className="flex items-end justify-between gap-4">
+            <h2 id="featured-heading" className="text-2xl font-semibold tracking-tight">
+              Featured work
+            </h2>
+            <Link href="/portfolio" className="text-sm text-muted-foreground hover:text-foreground">
+              View portfolio
+            </Link>
+          </div>
+          <ProjectGrid projects={featured} brands={brands} />
+        </section>
+      )}
+
+      {recent.length > 0 && (
+        <section aria-labelledby="recent-heading" className="space-y-6">
+          <h2 id="recent-heading" className="text-2xl font-semibold tracking-tight">
+            Recent work
+          </h2>
+          <ProjectGrid projects={recent} brands={brands} />
+        </section>
+      )}
 
       {withLinks.length > 0 && (
         <section aria-labelledby="links-heading" className="space-y-6">
