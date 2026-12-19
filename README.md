@@ -20,7 +20,7 @@ four creator brands, and (coming) a **public website** that showcases the work.
 | Media library, analytics, journal | Planned |
 | Public website: home, about, brands, contact | Done |
 | Public website: portfolio (projects, gallery, video embeds, filters) | Done |
-| Public website: reflections | Planned |
+| Public website: reflections (Markdown blog, drafts, SEO fields) | Done |
 | Automated tests, deployment | Planned |
 
 Two things it deliberately does **not** do: it never posts to social platforms (scheduling is
@@ -75,6 +75,7 @@ More detail in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
    20261216000400_publishing_schedules.sql
    20261216000500_goals.sql
    20261216000600_projects.sql
+   20261216000700_articles.sql
    ```
 5. **Create your login.** In *Authentication -> Users*, add a user (tick **Auto Confirm User**).
    Then promote it to owner, once:

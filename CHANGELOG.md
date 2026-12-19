@@ -3,6 +3,18 @@
 Progress is recorded phase by phase. Each phase is also tagged in Git (`v0.1.0`, `v0.2.0`, ...),
 so you can browse the code exactly as it was at the end of that phase.
 
+## Phase 3c - Reflections (v0.9.0)
+- **Reflections manager** in the dashboard: write in Markdown with a live preview and reading time,
+  save as draft or publish, choose the publication date, add tags, a summary, an optional brand and a
+  cover image, and delete with confirmation.
+- **SEO fields** (title and description) per article, used for the page title, description and
+  social-share data on the article page.
+- **Public Reflections** list (newest first, tag filter) and article pages in a calm serif reading
+  layout. The home page shows the latest reflections.
+- New `articles` table. Visitors can only read published articles, and none tied to an inactive
+  brand, enforced by row-level security as well as in the queries.
+- The publication date does not schedule posts: a published article is visible immediately.
+
 ## Phase 3b - Portfolio (v0.8.0)
 - **Projects manager** in the dashboard: create, edit, publish or keep as draft, feature, and delete
   (with confirmation). Each project has a brand, type (artwork, 3D render, video, other), tags,

@@ -15,6 +15,9 @@ export function PublicFooter() {
           <Link href="/portfolio" className="hover:text-foreground">
             Portfolio
           </Link>
+          <Link href="/reflections" className="hover:text-foreground">
+            Reflections
+          </Link>
           <Link href="/contact" className="hover:text-foreground">
             Contact
           </Link>

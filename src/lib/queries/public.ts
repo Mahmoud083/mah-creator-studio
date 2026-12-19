@@ -138,3 +138,44 @@ export async function getProjectBySlug(db: SupabaseClient, slug: string) {
     failed: false,
   };
 }
+
+export type PublicArticle = {
+  id: string;
+  brand_id: string | null;
+  slug: string;
+  title: string;
+  excerpt: string | null;
+  cover_path: string | null;
+  tags: string[];
+  published_at: string | null;
+};
+
+export type ArticleDetail = PublicArticle & {
+  body_md: string;
+  seo_title: string | null;
+  seo_description: string | null;
+};
+
+const ARTICLE_FIELDS = "id, brand_id, slug, title, excerpt, cover_path, tags, published_at";
+
+/** Published articles, newest first. Row-level security enforces this too. */
+export async function getArticles(db: SupabaseClient, opts: { limit?: number } = {}) {
+  let query = db
+    .from("articles")
+    .select(ARTICLE_FIELDS)
+    .eq("status", "published")
+    .order("published_at", { ascending: false, nullsFirst: false });
+  if (opts.limit) query = query.limit(opts.limit);
+  const { data, error } = await query;
+  return { articles: (data ?? []) as PublicArticle[], failed: Boolean(error) };
+}
+
+export async function getArticleBySlug(db: SupabaseClient, slug: string) {
+  const { data, error } = await db
+    .from("articles")
+    .select(`${ARTICLE_FIELDS}, body_md, seo_title, seo_description`)
+    .eq("slug", slug)
+    .eq("status", "published")
+    .maybeSingle();
+  return { article: (data as ArticleDetail | null) ?? null, failed: Boolean(error) };
+}

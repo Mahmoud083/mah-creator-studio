@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
+import { ArticleCard } from "@/components/public/article-card";
 import { BrandCard } from "@/components/public/brand-card";
 import { ProjectGrid } from "@/components/public/project-grid";
 import { SocialLinks } from "@/components/public/social-links";
 import { buttonVariants } from "@/components/ui/button";
-import { getBrands, getProjects, getSiteSettings, getSocialLinks } from "@/lib/queries/public";
+import {
+  getArticles,
+  getBrands,
+  getProjects,
+  getSiteSettings,
+  getSocialLinks,
+} from "@/lib/queries/public";
 import { createPublicClient } from "@/lib/supabase/public";
 import { cn } from "@/lib/utils";
 
@@ -18,12 +25,13 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   await connection();
   const db = createPublicClient();
-  const [{ hero }, brandsRes, socialRes, featuredRes, recentRes] = await Promise.all([
+  const [{ hero }, brandsRes, socialRes, featuredRes, recentRes, articlesRes] = await Promise.all([
     getSiteSettings(db),
     getBrands(db),
     getSocialLinks(db),
     getProjects(db, { featuredOnly: true, limit: 3 }),
     getProjects(db, { limit: 6 }),
+    getArticles(db, { limit: 3 }),
   ]);
 
   const brands = brandsRes.brands;
@@ -95,6 +103,26 @@ export default async function HomePage() {
             Recent work
           </h2>
           <ProjectGrid projects={recent} brands={brands} />
+        </section>
+      )}
+
+      {articlesRes.articles.length > 0 && (
+        <section aria-labelledby="reflections-heading" className="space-y-6">
+          <div className="flex items-end justify-between gap-4">
+            <h2 id="reflections-heading" className="text-2xl font-semibold tracking-tight">
+              Latest reflections
+            </h2>
+            <Link href="/reflections" className="text-sm text-muted-foreground hover:text-foreground">
+              Read more
+            </Link>
+          </div>
+          <ul className="space-y-4">
+            {articlesRes.articles.map((a) => (
+              <li key={a.id}>
+                <ArticleCard article={a} />
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 

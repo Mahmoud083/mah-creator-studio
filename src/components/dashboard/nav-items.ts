@@ -9,6 +9,7 @@ import {
   Image as ImageIcon,
   LayoutDashboard,
   Palette,
+  PenLine,
   Target,
   type LucideIcon,
 } from "lucide-react";
@@ -21,6 +22,7 @@ export const navItems: NavItem[] = [
   { href: "/dashboard/scripts", label: "Scripts", icon: FileText, ready: true },
   { href: "/dashboard/calendar", label: "Calendar", icon: CalendarDays, ready: true },
   { href: "/dashboard/projects", label: "Projects", icon: Images, ready: true },
+  { href: "/dashboard/reflections", label: "Reflections", icon: PenLine, ready: true },
   { href: "/dashboard/brands", label: "Brands", icon: Palette, ready: true },
   { href: "/dashboard/site", label: "Site", icon: Globe, ready: true },
   { href: "/dashboard/media", label: "Media", icon: ImageIcon, ready: false },

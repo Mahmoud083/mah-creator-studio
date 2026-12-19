@@ -8,7 +8,7 @@
 - [x] **Phase 2b-3** - Weekly goals and the dashboard overview
 - [x] **Phase 3a** - Public website: home, about, brands, contact, and the dashboard page to edit them
 - [x] **Phase 3b** - Portfolio: projects, gallery, video embeds, search and filters
-- [ ] **Phase 3c** - Reflections: blog with Markdown, drafts, tags and SEO
+- [x] **Phase 3c** - Reflections: blog with Markdown, drafts, tags and SEO
 - [ ] **Phase 4** - Media library, manual analytics, reflection journal, full goals page
 - [ ] **Phase 5** - Security review, accessibility, performance, automated tests, deployment
 
@@ -21,4 +21,5 @@
 - "Recently updated" on the overview is based on last-changed times, so deletions are not shown.
 - Public pages are rendered on each request. Caching and per-brand page titles are planned for the performance pass.
 - Gallery images of draft projects are reachable by direct link, because they share the public bucket.
+- A missing project, brand or article page shows "Page not found" with a `noindex` tag but still answers with HTTP 200, because the response starts streaming before the lookup finishes. To be revisited in the performance pass.
 - Not deployed yet. Runs locally against a hosted Supabase project.
